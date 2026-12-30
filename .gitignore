@@ -1,6 +1,5 @@
 # Python environment
-.venv/
-.venv312/
+.venv*/
 venv/
 env/
 
@@ -8,11 +7,29 @@ env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+
+# Hasil pengujian lokal
+.playwright-mcp/
+playwright-report/
+test-results/
+*.log
+*.tmp
 
 # Environment variables
 .env
 .env.*
 .streamlit/secrets.toml
+credentials*.json
+*.pem
+*.key
+
+# Model lama lokal. Bundle portabel di models/ tetap masuk Git.
+/models/model.joblib
 
 # Editor
 .vscode/
