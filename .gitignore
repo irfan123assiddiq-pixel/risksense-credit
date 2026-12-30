@@ -1,0 +1,32 @@
+# Python environment
+.venv/
+.venv312/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Editor
+.vscode/
+.idea/
+
+# Notebook
+.ipynb_checkpoints/
+
+# Archives
+*.zip
+
+# Dataset mentah
+UCI_Credit_Card.csv
+
+# Operating system
+.DS_Store
+Thumbs.db
