@@ -1,0 +1,181 @@
+<div class="app" data-layout="auto">
+  <dialog id="drawer" aria-label="Navigasi"></dialog>
+  <dialog id="feature-modal" aria-labelledby="feature-title">
+    <div class="modal-title">
+      <h2 id="feature-title">23 fitur masukan</h2>
+      <button id="close-features" type="button" data-icon="close" aria-label="Tutup daftar fitur"></button>
+    </div>
+    <p>Data yang digunakan untuk prediksi terakhir</p>
+    <div id="features"></div>
+  </dialog>
+  <aside id="sidebar" aria-label="Menu utama">
+    <div class="brand">
+      <span class="logo" data-icon="logo"></span><strong>RiskSense</strong>
+      <button id="collapse" aria-controls="sidebar" type="button"></button>
+    </div>
+    <nav aria-label="Halaman">
+      <button data-page="Ringkasan" data-icon="chart">Ringkasan</button>
+      <button data-page="Simulasi" data-icon="layers">Simulasi</button>
+      <button data-page="Evaluasi" data-icon="check">Evaluasi</button>
+      <button data-page="Faktor Model" data-icon="network">Faktor Model</button>
+    </nav>
+    <div class="model">
+      <div class="model-heading"><span data-icon="network"></span>Model aktif</div>
+      <div class="model-name"><i class="light"></i><span id="model-name"></span></div>
+      <div class="count"></div>
+    </div>
+  </aside>
+
+  <section class="workspace" aria-labelledby="page-title">
+    <div class="heading">
+      <button id="menu" type="button" aria-label="Buka navigasi" aria-haspopup="dialog" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+      <h1 id="page-title" tabindex="-1">Risiko kartu kredit</h1>
+    </div>
+    <div id="summary">
+      <div id="pending" hidden>
+        <span>Hasil terakhir masih ditampilkan. Draf belum dihitung.</span>
+        <button type="button" id="resume">Lanjutkan draf <span data-icon="arrow"></span></button>
+      </div>
+      <section class="panel" aria-label="Ringkasan simulasi">
+        <span class="tag">Simulasi</span>
+        <div class="stage">
+          <div class="art">
+            <div class="figure"></div>
+            <div class="card-tools">
+              <button id="view-features" aria-label="Lihat 23 fitur masukan" aria-haspopup="dialog" aria-controls="feature-modal">
+                <span data-icon="layers"></span><span>23 fitur</span>
+              </button>
+              <span class="card-hint" aria-hidden="true">
+                <svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 14C-1 12-1 5 10 3L7 1m3 2L8 6m8-3c11 2 11 9 0 11l3 1m-3-1 2-3"/>
+                </svg>
+                Geser untuk memutar
+              </span>
+            </div>
+          </div>
+          <div class="outcome" role="status" aria-live="polite" aria-atomic="true">
+            <h2 id="scenario"></h2>
+            <div class="numbers">
+              <div><span>Skor model</span><strong id="score"></strong></div>
+              <div><span>Ambang</span><strong id="threshold"></strong></div>
+            </div>
+            <p>Prediksi: <strong id="class-name"></strong></p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="edit" type="button">Ubah data <span data-icon="arrow"></span></button>
+          <span class="model-id"></span>
+        </div>
+      </section>
+      <div class="presets" role="group" aria-label="Riwayat pembayaran">
+        <button type="button" data-preset="0" aria-pressed="true">
+          <span class="wave" aria-hidden="true"></span>
+          <span class="preset-text"><span></span><strong></strong></span>
+          <span data-icon="right"></span>
+        </button>
+        <button type="button" data-preset="1" aria-pressed="false">
+          <span class="wave" aria-hidden="true"></span>
+          <span class="preset-text"><span></span><strong></strong></span>
+          <span data-icon="right"></span>
+        </button>
+      </div>
+      <section class="comparison" aria-labelledby="compare">
+        <h2 id="compare">Perbandingan model</h2>
+        <div class="scroll" id="compare-table" tabindex="0" role="region" aria-label="Hasil uji model enam bulan"></div>
+      </section>
+    </div>
+
+    <section id="simulation" hidden>
+      <div class="previous" role="status" aria-atomic="true">
+        <div><span class="kicker">Hasil terakhir</span><h2 id="previous-title"></h2></div>
+        <div><strong id="previous-score"></strong><span id="previous-label"></span></div>
+        <p id="draft-status"></p>
+      </div>
+      <form novalidate autocomplete="off">
+        <fieldset>
+          <legend>Profil</legend>
+          <div class="fields"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Riwayat pembayaran <span>2005</span></legend>
+          <div class="month-head" aria-hidden="true">
+            <span>Bulan</span><span>Status (kode)</span><span>Tagihan (NT$)</span><span>Pembayaran (NT$)</span>
+          </div>
+          <div class="months"></div>
+          <p class="hint">Tagihan boleh negatif. Gunakan kode status yang tersedia untuk tiap bulan.</p>
+        </fieldset>
+        <p id="form-error" role="alert"></p>
+        <div class="actions">
+          <button class="primary" type="submit">Hitung risiko</button>
+          <button type="button" id="reset">Reset ke contoh rutin</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="evaluation" hidden>
+      <div class="section-heading"><h2>Hasil pengujian</h2><span class="kicker" id="test-count"></span></div>
+      <p>Precision, recall dan F1 mengukur deteksi kelas gagal bayar pada data uji.</p>
+      <div id="test-table" class="scroll" role="region" tabindex="0" aria-label="Hasil uji lima eksperimen"></div>
+      <div class="export-row">
+        <span class="hint">Baris berwarna cyan menunjukkan model aktif.</span>
+        <button type="button" id="export">Unduh hasil uji (CSV) <span data-icon="arrow"></span></button>
+      </div>
+      <div class="section-heading"><h2>Pemilihan model</h2><span class="kicker">Validasi</span></div>
+      <p id="validation"></p>
+      <details id="candidates">
+        <summary id="candidate-label">Bandingkan kandidat</summary>
+        <div id="validation-table" class="scroll" tabindex="0" role="region" aria-label="Kandidat pada data validasi"></div>
+      </details>
+    </section>
+    <section id="factors" hidden>
+      <div class="section-heading"><h2>Penurunan ROC-AUC</h2><span class="kicker">Global</span></div>
+      <p>Rata-rata perubahan saat satu fitur diacak. Peringkat ini menggambarkan model secara keseluruhan dan tidak menjelaskan penyebab prediksi seseorang.</p>
+      <div id="importance" class="scroll" tabindex="0" role="region" aria-label="Peringkat fitur berdasarkan penurunan ROC-AUC"></div>
+    </section>
+    <p class="footnote"><span id="last-class"></span>Skor model 0–1 belum dikalibrasi. Simulasi akademik ini tidak digunakan untuk keputusan kredit.</p>
+  </section>
+
+  <aside class="detail" id="scenario-detail" aria-label="Detail skenario aktif">
+    <p class="kicker" id="detail-source" hidden>Data hasil terakhir</p>
+    <section>
+      <h2><span data-icon="card"></span>Riwayat tagihan</h2>
+      <figure id="billing" aria-label="Tagihan April sampai September 2005 dalam NT$"></figure>
+      <div class="last"><span>Tagihan terakhir</span><strong id="latest"></strong></div>
+    </section>
+    <section>
+      <h2><span data-icon="layers"></span>Data simulasi</h2>
+      <dl>
+        <div><dt>Limit kredit</dt><dd id="limit"></dd></div>
+        <div><dt>Usia</dt><dd id="age"></dd></div>
+        <div><dt>Riwayat</dt><dd>6 bulan</dd></div>
+      </dl>
+    </section>
+  </aside>
+  <aside class="detail analysis" id="evaluation-detail" aria-label="Performa model aktif" hidden>
+    <section>
+      <h2><span data-icon="check"></span><span class="active-model"></span></h2>
+      <p class="kicker">F1 per tahap</p>
+      <div id="f1-comparison"></div>
+      <p class="hint">Validasi menentukan pilihan kandidat. Data uji mengukur kinerja setelah model dipilih.</p>
+    </section>
+    <section>
+      <h2><span data-icon="chart"></span>Membaca metrik</h2>
+      <p>Precision mengukur bagian prediksi gagal bayar yang benar. Recall mengukur bagian kasus gagal bayar yang terdeteksi.</p>
+      <p>F1 merangkum keduanya dengan rata-rata harmonik. ROC-AUC mengukur kemampuan model membedakan dua kelas di berbagai ambang.</p>
+    </section>
+  </aside>
+  <aside class="detail analysis" id="factor-detail" aria-label="Interpretasi permutasi" hidden>
+    <section id="top-factor">
+      <h2><span data-icon="network"></span>Fitur teratas</h2>
+      <p id="factor-name"></p>
+      <strong id="factor-value"></strong>
+      <p class="hint">Penurunan rata-rata ROC-AUC pada <span class="active-model"></span>.</p>
+    </section>
+    <section>
+      <h2><span data-icon="layers"></span>Cara membaca</h2>
+      <p>Permutasi mengacak satu kolom antarbaris. Semakin besar penurunannya, semakin kuat model mengandalkan fitur itu pada data evaluasi.</p>
+      <p>Nilai negatif berarti ROC-AUC rata-rata sedikit naik setelah pengacakan. Ini tidak menunjukkan bahwa fitur tersebut menurunkan risiko.</p>
+      <p>Simpangan menunjukkan variasi hasil antarpermutasi.</p>
+    </section>
+  </aside>
+</div>
