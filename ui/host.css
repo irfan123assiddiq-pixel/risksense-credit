@@ -1,0 +1,10 @@
+/* Streamlit owns scrolling and the skip link. The dashboard owns its layout. */
+[data-testid="stAppViewContainer"] [data-testid="stMainBlockContainer"] {
+    max-width: none;
+    padding: 0;
+}
+[data-testid="stAppViewContainer"], [data-testid="stApp"] {
+    background: #0b0c10;
+}
+header[data-testid="stHeader"] {display: none;}
+[data-testid="stMain"] {scrollbar-width: thin; scrollbar-color: #41434b #0b0c10;}
